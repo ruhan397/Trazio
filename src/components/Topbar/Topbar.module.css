@@ -1,0 +1,65 @@
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    background: #163D30;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F0F7F2;
+    margin: 0;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    color: #A5C3B3;
+    margin-top: 6px;
+  }
+  
+  .admin {
+    font-size: 14px;
+    font-weight: 600;
+    color: #E5F4EA;
+    background: #245642;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .topbar > div:first-child {
+    text-align: left;
+  }
+  
+  .title {
+    text-align: left;
+    margin: 0;
+  }
+  
+  .subtitle {
+    text-align: left;
+    margin: 6px 0 0;
+  }
+  @media (max-width: 600px) {
+    .topbar {
+      padding: 18px 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  
+    .title {
+      font-size: 20px;
+    }
+  
+    .subtitle {
+      font-size: 12px;
+    }
+  
+    .admin {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+  }

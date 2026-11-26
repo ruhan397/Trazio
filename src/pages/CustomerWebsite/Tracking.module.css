@@ -1,0 +1,413 @@
+
+/* ================================
+   TRAZIO - TRACKING SECTION
+================================ */
+
+.tracking {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 90px;
+    padding: 65px 9% 120px;
+    background: #f5f8f6;
+    overflow: hidden;
+  }
+  
+  /* Tracking Content */
+  
+  .trackingContent {
+    max-width: 570px;
+    transform: translateY(-45px);
+  }
+  
+  /* Section Label */
+  
+  .trackingEyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #08764e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 24px;
+  }
+  
+  .trackingDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20a66b;
+  }
+  
+  /* Main Heading */
+  
+  .trackingContent h2 {
+    margin: 0;
+    color: #14251d;
+    font-size: clamp(42px, 4.5vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 750;
+  }
+  
+  .trackingContent h2 span {
+    color: #08764e;
+  }
+  
+  /* Description */
+  
+  .trackingContent > p {
+    max-width: 460px;
+    margin: 24px 0 30px;
+    color: #718078;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  
+  /* Tracking Form */
+  
+  .trackingForm {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    max-width: 540px;
+  }
+  
+  .trackingInputWrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 58px;
+    padding: 0 17px;
+    background: #ffffff;
+    border: 1px solid #e1e9e4;
+    border-radius: 9px;
+  }
+  
+  .trackingInputIcon {
+    color: #08764e;
+    font-size: 25px;
+    margin-right: 10px;
+  }
+  
+  .trackingInputWrap input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #14251d;
+    font-size: 13px;
+  }
+  
+  .trackingInputWrap input::placeholder {
+    color: #a0aaa4;
+  }
+  
+  /* Track Button */
+  
+  .trackingButton {
+    height: 58px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 9px;
+    background: #08764e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  
+  .trackingButton:hover {
+    background: #065e3e;
+    transform: translateY(-2px);
+  }
+  
+  .trackingButton span {
+    margin-left: 10px;
+  }
+  
+  /* Bottom Note */
+  
+  .trackingNote {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: #87938b;
+    font-size: 11px;
+  }
+  
+  .trackingNote span {
+    color: #20a66b;
+    font-size: 16px;
+  }
+  
+  /* ================================
+     SHIPMENT OVERVIEW CARD
+  ================================ */
+  
+  .trackingVisual {
+    width: 100%;
+    max-width: 470px;
+    justify-self: end;
+    padding: 25px;
+    border: 1px solid #08764e;
+    border-radius: 18px;
+    background: #08764e;
+    box-shadow: 0 22px 65px rgba(8, 118, 78, 0.20);
+  }
+  
+  /* Card Header & Footer */
+  
+  .trackingVisualTop,
+  .trackingVisualFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .trackingVisualTop {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  
+  /* Live Indicator */
+  
+  .liveIndicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #b9f2d2;
+    font-size: 9px;
+  }
+  
+  .liveIndicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8df0b9;
+    box-shadow: 0 0 0 4px rgba(141, 240, 185, 0.15);
+  }
+  
+  /* Package Information */
+  
+  .trackingPackage {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  
+  .packageIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+  }
+  
+  .packageIcon svg {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .packageLabel {
+    color: #b9dfcb;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+  }
+  
+  .trackingPackage h3 {
+    margin: 5px 0;
+    color: #ffffff;
+    font-size: 17px;
+  }
+  
+  .trackingPackage p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 11px;
+  }
+  
+  /* Shipment Timeline */
+  
+  .trackingTimeline {
+    padding: 22px 0 10px;
+  }
+  
+  .timelineStep {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 62px;
+  }
+  
+  .timelineStep:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 8px;
+    width: 1px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  
+  /* Timeline Markers */
+  
+  .timelineMarker {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: #08764e;
+    color: #ffffff;
+    font-size: 10px;
+  }
+  
+  .completedStep .timelineMarker {
+    background: #b9f2d2;
+    border-color: #b9f2d2;
+    color: #08764e;
+  }
+  
+  .currentStep .timelineMarker {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    background: #ffffff;
+    color: transparent;
+  }
+  
+  /* Timeline Text */
+  
+  .timelineStep strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  
+  .timelineStep small {
+    display: block;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 10px;
+  }
+  
+  /* Timeline Status */
+  
+  .timelineStatus {
+    margin-left: auto;
+    color: #b9f2d2;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+  
+  .currentStatus {
+    margin-left: auto;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #b9f2d2;
+    color: #075b3c;
+    font-size: 8px;
+    font-weight: 700;
+  }
+  
+  /* Card Footer */
+  
+  .trackingVisualFooter {
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  .trackingVisualFooter span:last-child {
+    color: #b9f2d2;
+    font-size: 17px;
+  }
+  
+  /* ================================
+     RESPONSIVE - TABLET
+  ================================ */
+  
+  @media (max-width: 1000px) {
+    .tracking {
+      grid-template-columns: 1fr;
+      gap: 45px;
+      padding: 85px 6%;
+    }
+  
+    .trackingContent {
+      max-width: 100%;
+      transform: none;
+    }
+  
+    .trackingVisual {
+      justify-self: start;
+      max-width: 540px;
+    }
+  }
+  
+  /* ================================
+     RESPONSIVE - MOBILE
+  ================================ */
+  
+  @media (max-width: 600px) {
+    .tracking {
+      gap: 35px;
+      padding: 70px 6%;
+    }
+  
+    .trackingContent h2 {
+      font-size: 39px;
+      letter-spacing: -1.5px;
+    }
+  
+    .trackingContent > p {
+      font-size: 14px;
+    }
+  
+    .trackingForm {
+      flex-direction: column;
+    }
+  
+    .trackingInputWrap,
+    .trackingButton {
+      width: 100%;
+      height: 55px;
+    }
+  
+    .trackingVisual {
+      padding: 20px;
+    }
+  
+    .timelineStep {
+      gap: 10px;
+    }
+  }
+  

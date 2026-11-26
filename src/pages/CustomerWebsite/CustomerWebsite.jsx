@@ -1,0 +1,287 @@
+
+import styles from './CustomerWebsite.module.css'
+import logo from '../../assets/trazio-logo-header.png'
+import courierImage from '../../assets/courier-hero.png'
+import Services from './Services'
+import Tracking from './Tracking'
+
+function CustomerWebsite() {
+  return (
+    <main className={styles.page}>
+
+      {/* Header */}
+      <header className={styles.header}>
+        <a href="#home" className={styles.brand}>
+          <img src={logo} alt="TRAZIO Logo" />
+        </a>
+
+        <nav className={styles.nav}>
+          <a href="#home" className={styles.activeLink}>Home</a>
+          <a href="#services">Services</a>
+          <a href="#tracking">Track Parcel</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button className={styles.loginButton}>
+          <span>♟</span> Login / Register
+        </button>
+      </header>
+
+      {/* Hero */}
+      <section className={styles.hero} id="home">
+        <div className={styles.heroContent}>
+          <div className={styles.heroBadge}>
+            <span>🚚</span>
+            SMART COURIER &amp; LOGISTICS
+          </div>
+
+          <h1>
+            Delivering More.
+            <br />
+            Worrying <span>Less.</span>
+          </h1>
+
+          <p>
+            Fast, reliable and secure delivery solutions.
+            <br />
+            TRAZIO makes every shipment simpler and smarter.
+          </p>
+
+          <div className={styles.heroActions}>
+            <button className={styles.primaryButton}>
+              Book a Parcel <span>→</span>
+            </button>
+
+            <button className={styles.secondaryButton}>
+              <span>📍</span> Track Shipment
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.heroVisual}>
+          <img
+            src={courierImage}
+            alt="TRAZIO courier delivering a parcel on a green scooter"
+          />
+        </div>
+      </section>
+
+      {/* WHY TRAZIO */}
+      <section className={styles.ecosystem} id="ecosystem">
+
+        <div className={styles.ecosystemHeader}>
+          <div>
+            <span className={styles.ecosystemEyebrow}>
+              <span></span>
+              WHY TRAZIO?
+            </span>
+
+            <h2>
+              A Smarter Approach to
+              <br />
+              <span>Modern Logistics.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div className={styles.ecosystemGrid}>
+
+          {/* Feature 01 */}
+          <div className={`${styles.ecosystemCard} ${styles.ecosystemFeatured}`}>
+            <div className={styles.ecosystemCardTop}>
+              <span className={styles.ecosystemCardLabel}>
+                <span className={styles.ecosystemCardDot}></span>
+                INTELLIGENCE
+              </span>
+        
+            </div>
+
+            <h3>AI Order Assistant</h3>
+
+            <p>
+            Spend less time checking orders and contacting customers. TRAZIO helps you handle order verification and customer communication more easily, so you can focus on growing your business.
+            </p>
+
+            <div className={styles.ecosystemIcon}>
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="9" y="14" width="46" height="35" rx="8"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <path d="M21 28H43M21 36H35"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round"/>
+                <path d="M25 49V55M39 49V55M20 55H44"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round"/>
+                <path d="M45 8L47 12L51 14L47 16L45 20L43 16L39 14L43 12L45 8Z"
+                  fill="currentColor"/>
+              </svg>
+            </div>
+
+            <span className={styles.ecosystemCardFooter}>
+              INTELLIGENT AUTOMATION <span>✳</span>
+            </span>
+          </div>
+
+          {/* Feature 02 */}
+          <div className={styles.ecosystemCard}>
+            <div className={styles.ecosystemCardTop}>
+              <span className={styles.ecosystemCardLabel}>
+                <span className={styles.ecosystemCardDot}></span>
+                PREVENTION
+              </span>
+              
+            </div>
+
+            <h3>Smart RTO Prevention</h3>
+
+            <p>
+            Returned parcels cost time and money. TRAZIO helps you spot possible delivery issues early, giving you a better chance to avoid unnecessary returns and protect your earnings.
+            </p>
+
+            <div className={styles.ecosystemIcon}>
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 7L53 16V30C53 43 44 53 32 58C20 53 11 43 11 30V16L32 7Z"
+                  stroke="currentColor" strokeWidth="2.8"
+                  strokeLinejoin="round"/>
+                <path d="M22 32L29 39L43 25"
+                  stroke="currentColor" strokeWidth="3"
+                  strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+
+            <span className={styles.ecosystemCardFooter}>
+              RISK INTELLIGENCE <span>✳</span>
+            </span>
+          </div>
+
+          {/* Feature 03 */}
+          <div className={styles.ecosystemCard}>
+            <div className={styles.ecosystemCardTop}>
+              <span className={styles.ecosystemCardLabel}>
+                <span className={styles.ecosystemCardDot}></span>
+                PROFITABILITY
+              </span>
+             
+            </div>
+
+            <h3>Seller Profit Intelligence</h3>
+
+            <p>
+            Know where your money goes with a clearer view of delivery costs, COD charges and return expenses. Understand what you earn from each order and make better business decisions.
+            </p>
+
+            <div className={styles.ecosystemIcon}>
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="9" y="12" width="46" height="41" rx="5"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <path d="M19 42V34M29 42V27M39 42V21"
+                  stroke="currentColor" strokeWidth="3"
+                  strokeLinecap="round"/>
+                <path d="M17 23L27 18L36 22L47 15"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M41 15H47V21"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+
+            <span className={styles.ecosystemCardFooter}>
+              BUSINESS ANALYTICS <span>✳</span>
+            </span>
+          </div>
+
+          {/* Feature 04 */}
+          <div className={styles.ecosystemCard}>
+            <div className={styles.ecosystemCardTop}>
+              <span className={styles.ecosystemCardLabel}>
+                <span className={styles.ecosystemCardDot}></span>
+                OPTIMIZATION
+              </span>
+              
+            </div>
+
+            <h3>Smart Courier Selection</h3>
+
+            <p>
+            Not every courier is right for every parcel. Compare delivery costs, estimated delivery times and performance to find the option that works best for each shipment.
+            </p>
+
+            <div className={styles.ecosystemIcon}>
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="15" cy="46" r="6"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <circle cx="49" cy="17" r="6"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <circle cx="43" cy="48" r="5"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <path d="M21 44C32 42 24 25 43 19M49 23C56 32 55 39 48 44"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round" strokeDasharray="4 4"/>
+                <path d="M10 15H30M10 22H24"
+                  stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round"/>
+              </svg>
+            </div>
+
+            <span className={styles.ecosystemCardFooter}>
+              SMART OPTIMIZATION <span>✳</span>
+            </span>
+          </div>
+
+          {/* Feature 05 */}
+          <div className={styles.ecosystemCard}>
+            <div className={styles.ecosystemCardTop}>
+              <span className={styles.ecosystemCardLabel}>
+                <span className={styles.ecosystemCardDot}></span>
+                MANAGEMENT
+              </span>
+             
+            </div>
+
+            <h3>Unified Business Dashboard</h3>
+
+            <p>
+            No more switching between different platforms to keep track of your business. Manage orders, shipments, payments, returns and customer activity from one convenient place.
+            </p>
+
+            <div className={styles.ecosystemIcon}>
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="8" y="9" width="48" height="46" rx="5"
+                  stroke="currentColor" strokeWidth="2.5"/>
+                <rect x="15" y="17" width="14" height="12" rx="2"
+                  stroke="currentColor" strokeWidth="2.2"/>
+                <rect x="35" y="17" width="14" height="12" rx="2"
+                  stroke="currentColor" strokeWidth="2.2"/>
+                <rect x="15" y="36" width="14" height="12" rx="2"
+                  stroke="currentColor" strokeWidth="2.2"/>
+                <path d="M35 42H49M35 47H44"
+                  stroke="currentColor" strokeWidth="2.2"
+                  strokeLinecap="round"/>
+              </svg>
+            </div>
+
+            <span className={styles.ecosystemCardFooter}>
+              CONNECTED MANAGEMENT <span>✳</span>
+            </span>
+          </div>
+
+        </div>
+
+        <div className={styles.ecosystemFooter}>
+          <span>BUILT FOR SMARTER OPERATIONS</span>
+          <span>TRAZIO <b>✳</b></span>
+        </div>
+
+      </section>
+
+      {/* Separate Components */}
+      <Services />
+      <Tracking />
+
+    </main>
+  )
+}
+
+export default CustomerWebsite
