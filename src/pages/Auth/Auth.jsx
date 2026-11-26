@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import styles from './Auth.module.css'
+import logo from '../../assets/trazio-logo-header.png'
 
 function Auth() {
   const [isLogin, setIsLogin] = useState(true)
@@ -13,48 +14,66 @@ function Auth() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
-    setSuccess('')
-    setLoading(true)
+  
+async function handleSubmit(e) {
+  e.preventDefault()
+  setError('')
+  setSuccess('')
+  setLoading(true)
 
-    try {
-      if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        })
+  try {
+    if (isLogin) {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      })
 
-        if (error) throw error
+      if (error) throw error
 
-        window.location.href = '/dashboard'
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', data.user.id)
+        .single()
+
+      if (profileError) throw profileError
+
+      if (profile.role === 'admin') {
+        window.location.href = '/admin'
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: name },
-          },
-        })
-
-        if (error) throw error
-
-        setSuccess('Registration successful! Please check your email to verify your account.')
+        window.location.href = '/'
       }
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
+    } else {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name },
+        },
+      })
+
+      if (error) throw error
+
+      setSuccess(
+        'Registration successful! Please check your email to verify your account.'
+      )
     }
+  } catch (err) {
+    setError(err.message)
+  } finally {
+    setLoading(false)
   }
+}
+
 
   return (
     <main className={styles.authPage}>
       <section className={styles.authCard}>
         <a href="/" className={styles.backLink}>← Back to TRAZIO</a>
 
-        <div className={styles.brandMark}>TRAZIO<span>✳</span></div>
+        <div className={styles.brandMark}>
+  <img src={logo} alt="TRAZIO Logo" />
+</div>
 
         <h1>{isLogin ? 'Welcome Back' : 'Create Your Account'}</h1>
 

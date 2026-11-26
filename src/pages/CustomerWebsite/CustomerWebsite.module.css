@@ -88,10 +88,10 @@
 
 .nav a {
   position: relative;
-  padding: 10px 2px;
+  padding: 12px 5px;
   color: #183e34;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   transition: color 0.25s ease;
@@ -117,20 +117,19 @@
 
 .loginButton {
   flex-shrink: 0;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
 
-  padding: 10px 16px;
+  padding: 10px 19px;
   border: none;
-  border-radius: 10px;
+  border-radius: 11px;
 
   background: #08764e;
   color: #ffffff;
 
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 
@@ -138,12 +137,6 @@
   text-decoration: none;
   transition: all 0.25s ease;
 }
-
-.loginButton:hover {
-  background: #075d40;
-  transform: translateY(-2px);
-}
-
 /* =================================
    HERO SECTION
 ================================= */

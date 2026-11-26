@@ -28,15 +28,19 @@
   }
   
   .brandMark {
-    color: #173d2b;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
   }
   
-  .brandMark span {
-    margin-left: 5px;
-    color: #21a56b;
+  .brandMark img {
+    display: block;
+    width: 190px;
+    max-width: 75%;
+    height: auto;
+    object-fit: contain;
   }
   
   .authCard h1 {

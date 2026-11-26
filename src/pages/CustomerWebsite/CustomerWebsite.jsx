@@ -1,4 +1,7 @@
 
+import { useEffect, useState } from 'react'
+import { supabase } from '../../lib/supabase'
+
 import styles from './CustomerWebsite.module.css'
 import logo from '../../assets/trazio-logo-header.png'
 import courierImage from '../../assets/courier-hero.png'
@@ -6,6 +9,96 @@ import Services from './Services'
 import Tracking from './Tracking'
 
 function CustomerWebsite() {
+  const [user, setUser] = useState(null)
+  const [fullName, setFullName] = useState('')
+  const [authLoading, setAuthLoading] = useState(true)
+
+  // Load current session and listen for auth changes
+  useEffect(() => {
+    let mounted = true
+
+    async function loadSession() {
+      const {
+        data: { session },
+        error,
+      } = await supabase.auth.getSession()
+
+      if (!mounted) return
+
+      if (error) {
+        console.error('Session error:', error.message)
+      }
+
+      setUser(session?.user ?? null)
+      setAuthLoading(false)
+    }
+
+    loadSession()
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (mounted) {
+        setUser(session?.user ?? null)
+        setAuthLoading(false)
+      }
+    })
+
+    return () => {
+      mounted = false
+      subscription.unsubscribe()
+    }
+  }, [])
+
+  // Load user's profile name
+  useEffect(() => {
+    let active = true
+
+    async function loadProfile() {
+      if (!user) {
+        setFullName('')
+        return
+      }
+
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .maybeSingle()
+
+      if (error) {
+        console.error('Profile loading error:', error.message)
+      }
+
+      if (active) {
+        setFullName(
+          data?.full_name ||
+          user.user_metadata?.full_name ||
+          user.email?.split('@')[0] ||
+          'Account'
+        )
+      }
+    }
+
+    loadProfile()
+
+    return () => {
+      active = false
+    }
+  }, [user])
+
+  // Logout
+  async function handleLogout() {
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      console.error('Logout failed:', error.message)
+      return
+    }
+
+    window.location.href = '/'
+  }
+
   return (
     <main className={styles.page}>
 
@@ -23,9 +116,34 @@ function CustomerWebsite() {
           <a href="#contact">Contact</a>
         </nav>
 
-        <a href="/auth" className={styles.loginButton}>
-          <span>♟</span> Login / Register
-        </a>
+        {/* Authentication Navbar */}
+        {!authLoading && (
+          user ? (
+            <div className={styles.loginButton}>
+              <span>♟</span>
+              <span>{fullName}</span>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                style={{
+                  marginLeft: '10px',
+                  border: 'none',
+                  background: 'transparent',
+                  color: 'inherit',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <a href="/auth" className={styles.loginButton}>
+              <span>♟</span> Login / Register
+            </a>
+          )
+        )}
       </header>
 
       {/* Hero */}

@@ -7,6 +7,7 @@ import DeliveryChart from "./components/DeliveryChart/DeliveryChart";
 import RecentShipments from "./components/RecentShipments/RecentShipments";
 import CustomerWebsite from "./pages/CustomerWebsite/CustomerWebsite";
 import Auth from "./pages/Auth/Auth";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function AdminDashboard() {
   return (
@@ -67,7 +68,11 @@ function App() {
   const currentPath = window.location.pathname;
 
   if (currentPath === "/admin") {
-    return <AdminDashboard />;
+    return (
+      <ProtectedRoute requiredRole="admin">
+        <AdminDashboard />
+      </ProtectedRoute>
+    );
   }
 
   if (currentPath === "/auth") {
