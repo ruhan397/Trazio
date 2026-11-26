@@ -4,15 +4,15 @@
 ================================ */
 
 .tracking {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 0.9fr;
-    align-items: center;
-    gap: 90px;
-    padding: 65px 9% 120px;
-    background: #f5f8f6;
-    overflow: hidden;
-  }
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 90px;
+  padding: 65px 9% 120px;
+  background: transparent;
+  overflow: hidden;
+}
   
   /* Tracking Content */
   

@@ -4,11 +4,11 @@
 ================================ */
 
 .services {
-    width: 100%;
-    padding: 85px 7%;
-    background: #f5faf7;
-    color: #123e32;
-  }
+  width: 100%;
+  padding: 85px 7%;
+  background: transparent;
+  color: #123e32;
+}
   
   .servicesHeader {
     display: flex;
@@ -388,3 +388,113 @@
     }
   }
   
+/* =================================
+   TRAZIO - SERVICE CARD BACKGROUNDS
+================================= */
+
+.serviceCard {
+  background: transparent !important;
+}
+
+/* Background Image */
+.serviceCard::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -2;
+
+  background-image: var(--service-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  filter: blur(2px);
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+/* Light Overlay - Other Cards */
+.serviceCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62),
+rgba(229, 247, 238, 0.54)
+  );
+
+  pointer-events: none;
+}
+
+/* Dark Green Overlay - Main Card */
+.mainServiceCard::after {
+  background: linear-gradient(
+    135deg,
+    rgba(5, 83, 57, 0.82),
+    rgba(9, 105, 72, 0.70)
+  );
+}
+
+/* Keep All Card Content Above Background */
+.serviceCard > :not(.cardDecoration) {
+  position: relative;
+  z-index: 1;
+}
+
+.serviceCard .cardDecoration {
+  z-index: 0;
+}
+
+
+/* Glass Plate - Right Three Cards */
+.cardContent {
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 10px 14px;
+  border-radius: 14px;
+
+  /* More transparent glass */
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+
+  box-shadow: 0 5px 18px rgba(18, 62, 50, 0.06);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.cardContent .cardTop {
+  margin-top: 0;
+}
+
+.cardContent .serviceIcon {
+  margin-top: 12px;
+}
+
+.cardContent .cardLink {
+  margin-top: -8px;
+}
+.cardContent .serviceIcon {
+  margin-top: 5px;
+}
+
+.cardContent .cardTop {
+  transform: translateY(-5px);
+}
+
+.cardContent .serviceIcon,
+.cardContent h3,
+.cardContent p {
+  position: relative;
+  top: -5px;
+}

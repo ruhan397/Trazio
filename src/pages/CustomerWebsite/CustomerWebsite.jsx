@@ -23,9 +23,9 @@ function CustomerWebsite() {
           <a href="#contact">Contact</a>
         </nav>
 
-        <button className={styles.loginButton}>
+        <a href="/auth" className={styles.loginButton}>
           <span>♟</span> Login / Register
-        </button>
+        </a>
       </header>
 
       {/* Hero */}
@@ -94,13 +94,15 @@ function CustomerWebsite() {
                 <span className={styles.ecosystemCardDot}></span>
                 INTELLIGENCE
               </span>
-        
             </div>
 
             <h3>AI Order Assistant</h3>
 
             <p>
-            Spend less time checking orders and contacting customers. TRAZIO helps you handle order verification and customer communication more easily, so you can focus on growing your business.
+              Spend less time checking orders and contacting customers.
+              TRAZIO helps you handle order verification and customer
+              communication more easily, so you can focus on growing
+              your business.
             </p>
 
             <div className={styles.ecosystemIcon}>
@@ -130,13 +132,14 @@ function CustomerWebsite() {
                 <span className={styles.ecosystemCardDot}></span>
                 PREVENTION
               </span>
-              
             </div>
 
             <h3>Smart RTO Prevention</h3>
 
             <p>
-            Returned parcels cost time and money. TRAZIO helps you spot possible delivery issues early, giving you a better chance to avoid unnecessary returns and protect your earnings.
+              Returned parcels cost time and money. TRAZIO helps you spot
+              possible delivery issues early, giving you a better chance
+              to avoid unnecessary returns and protect your earnings.
             </p>
 
             <div className={styles.ecosystemIcon}>
@@ -162,13 +165,14 @@ function CustomerWebsite() {
                 <span className={styles.ecosystemCardDot}></span>
                 PROFITABILITY
               </span>
-             
             </div>
 
             <h3>Seller Profit Intelligence</h3>
 
             <p>
-            Know where your money goes with a clearer view of delivery costs, COD charges and return expenses. Understand what you earn from each order and make better business decisions.
+              Know where your money goes with a clearer view of delivery
+              costs, COD charges and return expenses. Understand what you
+              earn from each order and make better business decisions.
             </p>
 
             <div className={styles.ecosystemIcon}>
@@ -199,13 +203,14 @@ function CustomerWebsite() {
                 <span className={styles.ecosystemCardDot}></span>
                 OPTIMIZATION
               </span>
-              
             </div>
 
             <h3>Smart Courier Selection</h3>
 
             <p>
-            Not every courier is right for every parcel. Compare delivery costs, estimated delivery times and performance to find the option that works best for each shipment.
+              Not every courier is right for every parcel. Compare
+              delivery costs, estimated delivery times and performance
+              to find the option that works best for each shipment.
             </p>
 
             <div className={styles.ecosystemIcon}>
@@ -237,13 +242,14 @@ function CustomerWebsite() {
                 <span className={styles.ecosystemCardDot}></span>
                 MANAGEMENT
               </span>
-             
             </div>
 
             <h3>Unified Business Dashboard</h3>
 
             <p>
-            No more switching between different platforms to keep track of your business. Manage orders, shipments, payments, returns and customer activity from one convenient place.
+              No more switching between different platforms to keep
+              track of your business. Manage orders, shipments, payments,
+              returns and customer activity from one convenient place.
             </p>
 
             <div className={styles.ecosystemIcon}>
