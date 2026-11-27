@@ -192,7 +192,7 @@ function CustomerWebsite() {
           <div>
             <span className={styles.ecosystemEyebrow}>
               <span></span>
-              WHY TRAZIO?
+              WHY CHOOSE TRAZIO?
             </span>
 
             <h2>
@@ -216,12 +216,11 @@ function CustomerWebsite() {
 
             <h3>AI Order Assistant</h3>
 
-            <p>
-              Spend less time checking orders and contacting customers.
-              TRAZIO helps you handle order verification and customer
-              communication more easily, so you can focus on growing
-              your business.
-            </p>
+            <ul className={styles.featurePoints}>
+              <li>TRAZIO helps you verify orders faster with less manual effort.</li>
+              <li>Easier customer communication and smoother order confirmation.</li>
+              <li>Spend less time on repetitive tasks and more time growing your business.</li>
+            </ul>
 
             <div className={styles.ecosystemIcon}>
               <svg viewBox="0 0 64 64" fill="none">
@@ -254,11 +253,11 @@ function CustomerWebsite() {
 
             <h3>Smart RTO Prevention</h3>
 
-            <p>
-              Returned parcels cost time and money. TRAZIO helps you spot
-              possible delivery issues early, giving you a better chance
-              to avoid unnecessary returns and protect your earnings.
-            </p>
+            <ul className={styles.featurePoints}>
+              <li>TRAZIO helps you identify potential delivery risks before dispatch.</li>
+              <li>Reduce unnecessary returns through better order verification.</li>
+              <li>Protect your earnings by minimizing failed deliveries and extra costs.</li>
+            </ul>
 
             <div className={styles.ecosystemIcon}>
               <svg viewBox="0 0 64 64" fill="none">
@@ -287,11 +286,11 @@ function CustomerWebsite() {
 
             <h3>Seller Profit Intelligence</h3>
 
-            <p>
-              Know where your money goes with a clearer view of delivery
-              costs, COD charges and return expenses. Understand what you
-              earn from each order and make better business decisions.
-            </p>
+            <ul className={styles.featurePoints}>
+              <li>TRAZIO helps you track delivery expenses and business costs.</li>
+              <li>Get better visibility into COD charges and return expenses.</li>
+              <li>Understand your actual profit and make smarter decisions.</li>
+            </ul>
 
             <div className={styles.ecosystemIcon}>
               <svg viewBox="0 0 64 64" fill="none">
@@ -325,11 +324,11 @@ function CustomerWebsite() {
 
             <h3>Smart Courier Selection</h3>
 
-            <p>
-              Not every courier is right for every parcel. Compare
-              delivery costs, estimated delivery times and performance
-              to find the option that works best for each shipment.
-            </p>
+            <ul className={styles.featurePoints}>
+              <li>TRAZIO helps you choose the right courier for every shipment.</li>
+              <li>Compare delivery costs, estimated times and courier performance.</li>
+              <li>Find the best balance between speed, cost and reliability.</li>
+            </ul>
 
             <div className={styles.ecosystemIcon}>
               <svg viewBox="0 0 64 64" fill="none">
@@ -364,11 +363,11 @@ function CustomerWebsite() {
 
             <h3>Unified Business Dashboard</h3>
 
-            <p>
-              No more switching between different platforms to keep
-              track of your business. Manage orders, shipments, payments,
-              returns and customer activity from one convenient place.
-            </p>
+            <ul className={styles.featurePoints}>
+              <li>TRAZIO helps you manage your delivery operations from one place.</li>
+              <li>Track orders, shipments, payments and returns more easily.</li>
+              <li>Keep your business organized without switching between platforms.</li>
+            </ul>
 
             <div className={styles.ecosystemIcon}>
               <svg viewBox="0 0 64 64" fill="none">

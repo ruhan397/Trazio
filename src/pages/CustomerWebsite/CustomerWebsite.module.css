@@ -137,6 +137,7 @@
   text-decoration: none;
   transition: all 0.25s ease;
 }
+
 /* =================================
    HERO SECTION
 ================================= */
@@ -316,7 +317,7 @@
   color: #142c22;
   font-size: clamp(38px, 4vw, 52px);
   line-height: 1.15;
-  font-weight: 800;
+  font-weight: 1000;
   letter-spacing: -1.8px;
 }
 
@@ -327,7 +328,8 @@
 .ecosystemGrid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+  column-gap: 30px;
+  row-gap: 18px;
 }
 
 .ecosystemCard {
@@ -336,7 +338,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 315px;
+  min-height: 340px;
   padding: 25px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -373,19 +375,27 @@
 
 /* DECORATIVE BACKGROUND */
 
+
 .ecosystemCard::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 190px;
-  height: 190px;
-  top: -85px;
-  right: -75px;
+
+  width: 240px;
+  height: 240px;
+
+  top: -55px;
+  right: -65px;
+
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  filter: blur(12px);
+
+  background: rgba(255, 255, 255, 0.15);
+
+  filter: blur(16px);
+
   pointer-events: none;
 }
+
 
 .ecosystemCard::after {
   content: "";
@@ -442,7 +452,7 @@
 .ecosystemCard h3 {
   position: relative;
   z-index: 1;
-  margin: 27px 0 12px;
+  margin: 27px 0 20px;
   color: #ffffff;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 22px;
@@ -451,21 +461,96 @@
   letter-spacing: -0.5px;
 }
 
-.ecosystemCard > p {
+/* =================================
+   FEATURE BENEFIT POINTS
+   TIMELINE STYLE
+================================= */
+
+.featurePoints {
   position: relative;
   z-index: 1;
-  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
   margin: 0;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.featurePoints li {
+  position: relative;
+  padding: 0 0 17px 25px;
+
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.55;
+}
+
+/* TIMELINE DOT */
+
+.featurePoints li::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 5px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #a8f0c7;
+  box-shadow: 0 0 9px rgba(168, 240, 199, 0.35);
+}
+
+/* CONNECTING LINE */
+
+.featurePoints li::after {
+  content: "";
+
+  position: absolute;
+  left: 4px;
+  top: 17px;
+  bottom: 2px;
+
+  width: 1px;
+  background: rgba(168, 240, 199, 0.45);
+}
+
+/* LAST ITEM */
+
+.featurePoints li:last-child {
+  padding-bottom: 0;
+}
+
+.featurePoints li:last-child::after {
+  display: none;
+}
+
+/* RESPONSIVE TEXT */
+
+@media (max-width: 600px) {
+  .featurePoints {
+    gap: 0;
+  }
+
+  .featurePoints li {
+    font-size: 13px;
+    line-height: 1.6;
+    padding-bottom: 17px;
+  }
+
+  .featurePoints li:last-child {
+    padding-bottom: 0;
+  }
 }
 
 .ecosystemIcon {
   position: absolute;
   right: 20px;
-  bottom: 48px;
+  bottom: 15px;
   z-index: -1;
   display: flex;
   align-items: center;
@@ -758,5 +843,117 @@
   .ecosystemFooter {
     font-size: 8px;
     letter-spacing: 1px;
+  }
+}
+
+
+
+/* =================================
+   LAPTOP VIEW - WHY CHOOSE TRAZIO
+================================= */
+
+@media (min-width: 1001px) and (max-height: 850px) {
+
+  .ecosystem {
+    height: 100vh;
+    min-height: 700px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 28px 9% 14px;
+    overflow: hidden;
+  }
+
+  .ecosystemHeader {
+    margin-bottom: 20px;
+  }
+
+  .ecosystemGrid {
+    grid-template-rows: repeat(2, 285px);
+    gap: 14px;
+  }
+
+  .ecosystemCard {
+    min-height: 285px;
+    padding: 21px;
+  }
+
+  .ecosystemCard h3 {
+    margin: 21px 0 15px;
+    font-size: 21px;
+  }
+
+  .featurePoints li {
+    padding-bottom: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ecosystemFooter {
+    margin-top: 17px;
+    padding-top: 12px;
+  }
+}
+
+/* Move Why Choose TRAZIO content slightly downward */
+
+@media (min-width: 1001px) and (max-height: 850px) {
+  .ecosystem {
+    justify-content: flex-start;
+    padding-top: 65px;
+  }
+}
+
+/* FIX: Prevent Why Choose TRAZIO section clipping */
+
+@media (min-width: 1001px) {
+  .ecosystem {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+
+    justify-content: flex-start;
+    padding-top: 65px;
+    padding-bottom: 35px;
+  }
+
+  .ecosystemGrid {
+    grid-template-rows: repeat(2, 285px);
+  }
+
+  .ecosystemCard {
+    min-height: 285px;
+  }
+}
+
+/* Remove only bottom footer text and star */
+
+.ecosystemCardFooter {
+  display: none !important;
+}
+
+/* =================================
+   ECOSYSTEM HEADER SPACING FIX
+================================= */
+
+@media (min-width: 1001px) {
+  .ecosystemHeader {
+    transform: translateY(-12px);
+  }
+}
+
+/* =================================
+   ECOSYSTEM CARD BACKGROUND IMAGE
+   ZOOM + DOWNWARD POSITION
+================================= */
+
+@media (min-width: 1001px) {
+  .ecosystemCard::before {
+    background-size: 115% auto;
+    background-position: center 60%;
+    transform: scale(1.08) translateY(8px);
   }
 }
